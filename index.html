@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AAIC Holdings Pte. Ltd. 様 業務AIトリアージ｜株式会社コミクス</title>
+<style>
+:root {
+  --blue:#0068B6; --ver:#FB4113; --ink:#221714; --navy:#1B2A4A; --muted:#5F6B7E; --hair:#DCE2EA;
+  --paper:#FFFFFF; --cloud:#F4F6FA;
+  --auto:#1E7A5E; --auto-t:#E6F2EE; --collab:#2B5797; --collab-t:#E7EEF8; --human:#8C3461; --human-t:#F5E8EF;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; color:var(--ink); background:var(--cloud);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo",sans-serif;
+  font-size:17px; line-height:1.8; font-feature-settings:"palt"; line-break:strict; overflow-wrap:anywhere; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header.hero { background:var(--navy); color:#fff; border-left:12px solid var(--ver); }
+.hero .wrap { padding-top:56px; padding-bottom:48px; }
+.kicker { color:#E3B448; letter-spacing:.22em; font-weight:700; font-size:14px; }
+.kicker::after { content:""; display:block; width:120px; height:3px; background:var(--ver); margin-top:14px; }
+.hero h1 { font-size:clamp(32px,5.4vw,56px); line-height:1.2; margin:26px 0 10px; letter-spacing:.01em; }
+.hero .lead { color:#C4CCDC; font-size:clamp(16px,2.2vw,21px); margin:0 0 28px; }
+.hero .addr { font-size:clamp(20px,2.8vw,26px); font-weight:700; border-top:1px solid #3A4766; padding-top:22px; margin:0; }
+.hero .meta { color:#9AA6B8; font-size:15px; margin-top:10px; }
+main { padding:8px 0 40px; }
+section { background:var(--paper); margin:28px 0; padding:36px 40px; border-radius:6px; box-shadow:0 1px 3px rgba(27,42,74,.08); }
+h2 { font-size:clamp(22px,3vw,28px); margin:0 0 22px; color:var(--navy); line-height:1.35;
+  display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--hair); padding-bottom:12px; }
+h2 .sec { color:var(--ver); font-size:.75em; font-weight:800; letter-spacing:.06em; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.card { background:var(--cloud); border-top:8px solid; padding:18px 22px; border-radius:4px; }
+.card.auto { border-color:var(--auto); } .card.collab { border-color:var(--collab); } .card.human { border-color:var(--human); }
+.card-label { font-weight:800; font-size:19px; }
+.card.auto .card-label { color:var(--auto); } .card.collab .card-label { color:var(--collab); } .card.human .card-label { color:var(--human); }
+.card-num { font-size:58px; font-weight:800; line-height:1.1; margin-top:6px; }
+.card-num span { font-size:16px; font-weight:400; color:var(--muted); margin-left:14px; }
+.summary { margin-top:22px; background:var(--cloud); border-left:8px solid var(--ver); padding:18px 24px; font-size:19px; }
+.summary b { color:var(--ver); display:block; font-size:16px; }
+.overview .company { font-size:24px; font-weight:800; color:var(--navy); margin:0; }
+.overview .industry { color:var(--muted); font-weight:700; border-left:6px solid var(--ver); padding-left:12px; margin:8px 0 18px; }
+.overview p.body { font-size:18px; margin:0 0 10px; }
+.overview .ref { color:var(--muted); font-size:14px; }
+.tbl-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table { border-collapse:collapse; width:100%; min-width:640px; font-size:15.5px; }
+th { background:var(--navy); color:#fff; text-align:left; padding:10px 12px; font-size:15px; white-space:nowrap; }
+td { padding:10px 12px; border-bottom:1px solid var(--hair); vertical-align:top; }
+tbody tr:nth-child(even) td { background:#F7F9FC; }
+td.name { font-weight:700; min-width:200px; }
+td .sub { font-weight:400; color:var(--muted); font-size:13.5px; line-height:1.6; margin-top:2px; }
+td.num, th.num { text-align:center; white-space:nowrap; width:64px; }
+td.strong { font-weight:800; }
+td.muted { color:var(--muted); font-size:14.5px; }
+.badge { display:inline-block; white-space:nowrap; font-weight:800; font-size:14px; padding:2px 10px; border-radius:999px; }
+.badge.auto { color:var(--auto); background:var(--auto-t); } .badge.collab { color:var(--collab); background:var(--collab-t); } .badge.human { color:var(--human); background:var(--human-t); }
+.band { margin:0 0 14px; padding:10px 16px; font-weight:700; border-radius:4px; }
+.band.auto { color:var(--auto); background:var(--auto-t); } .band.collab { color:var(--collab); background:var(--collab-t); } .band.human { color:var(--human); background:var(--human-t); }
+.tbl.auto th { background:var(--auto); } .tbl.collab th { background:var(--collab); } .tbl.human th { background:var(--human); }
+.axis-note { margin:0 0 12px; color:var(--muted); font-weight:700; font-size:15.5px; }
+.matrix { display:grid; grid-template-columns:72px repeat(5,1fr); grid-template-rows:repeat(5,minmax(96px,auto)) auto; }
+.rh, .ch { color:var(--muted); font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:4px; }
+.rh b, .ch b { color:var(--navy); font-size:20px; }
+.ch { padding-top:8px; }
+.cell { background:var(--cloud); border-left:1px solid var(--hair); border-top:1px solid var(--hair); padding:8px 6px; display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center; }
+.cell:nth-child(6n) { border-right:1.5px solid #8E9AAD; }
+.rh + .cell { border-left:1.5px solid #8E9AAD; }
+.matrix > .cell:nth-child(-n+6) { border-top:1.5px solid #8E9AAD; }
+.matrix > .cell:nth-child(n+26):nth-child(-n+30) { border-bottom:1.5px solid #8E9AAD; }
+.cell.qw { background:var(--auto-t); }
+.bub-wrap { display:flex; flex-direction:column; align-items:center; width:100%; }
+.bub { width:40px; height:40px; border-radius:50%; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid #fff; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+.bub.auto { background:var(--auto); } .bub.collab { background:var(--collab); }
+.bub-name { font-size:13.5px; line-height:1.4; text-align:center; margin-top:3px; word-break:keep-all; }
+@media (min-width:761px) { .tbl td.name { white-space:nowrap; } }
+.legend { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; font-size:14.5px; color:var(--muted); }
+.legend i { display:inline-block; width:14px; height:14px; border-radius:50%; vertical-align:-2px; margin-right:6px; }
+.legend i.auto { background:var(--auto); } .legend i.collab { background:var(--collab); }
+.legend i.qw { border-radius:2px; background:var(--auto-t); border:1px solid var(--auto); }
+.phases { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.phase { background:var(--cloud); border-radius:4px; overflow:hidden; }
+.ph-head { color:#fff; padding:14px 18px; }
+.phase.auto .ph-head { background:var(--auto); } .phase.collab .ph-head { background:var(--collab); } .phase.human .ph-head { background:var(--human); }
+.ph-no { font-weight:800; letter-spacing:.12em; font-size:20px; }
+.ph-label { font-weight:700; color:#F2E8DC; }
+.ph-desc { color:var(--muted); font-size:14.5px; margin:12px 18px 6px; line-height:1.6; }
+.phase ul { list-style:none; margin:0; padding:4px 18px 16px; }
+.phase li { display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--hair); padding:7px 0; font-size:15.5px; }
+.phase li b { color:var(--muted); font-size:13px; white-space:nowrap; }
+.phase li b::before { content:"優先 "; font-weight:400; }
+ol.actions { list-style:none; margin:0; padding:0; }
+ol.actions li { display:flex; gap:18px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--hair); }
+ol.actions .no { flex:none; width:46px; height:46px; border-radius:50%; background:var(--navy); color:#fff; border:3px solid var(--ver); font-weight:800; font-size:20px; display:flex; align-items:center; justify-content:center; }
+ol.actions p { margin:4px 0 0; font-size:18px; }
+ul.plain { margin:0; padding-left:1.3em; }
+ul.plain li { margin:6px 0; }
+ul.plain a { color:var(--blue); }
+h3 { font-size:19px; color:var(--navy); margin:26px 0 8px; }
+footer { text-align:center; color:var(--muted); font-size:13.5px; padding:10px 0 40px; }
+@media (max-width:760px) {
+  body { font-size:16px; }
+  .wrap { padding:0 14px; }
+  section { padding:24px 18px; margin:18px 0; }
+  .cards, .phases { grid-template-columns:1fr; }
+  .card-num { font-size:44px; }
+  .matrix { grid-template-rows:repeat(5,minmax(64px,auto)); }
+  .bub-wrap { width:auto; }
+  .bub-name { display:none; }
+  .bub { width:32px; height:32px; font-size:14px; }
+  .matrix { grid-template-columns:44px repeat(5,1fr); }
+  .rh, .ch { font-size:11px; flex-direction:column; gap:0; }
+  .rh b, .ch b { font-size:16px; }
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="kicker">BUSINESS AUTOMATION TRIAGE</div>
+  <h1>AAIC Holdings Pte. Ltd.</h1>
+  <p class="lead">業務 AI トリアージ ─ 自動化 / 協働 / 人間専任の分類と優先度設計</p>
+  <p class="addr">パートナー　難波 昇平 様 へのご提言</p>
+  <div class="meta">分析日　2026-12-08　｜　新興国向け戦略コンサルティング・投資（海外進出支援・ファンド運営）　｜　作成　株式会社コミクス</div>
+</div></header>
+<main><div class="wrap">
+
+<section id="summary"><h2><span class="sec">01</span>エグゼクティブサマリ</h2>
+  <div class="cards"><div class="card auto"><div class="card-label">🤖 自動化推奨</div><div class="card-num">5<span>／ 18 件中</span></div></div><div class="card collab"><div class="card-label">🤝 協働</div><div class="card-num">8<span>／ 18 件中</span></div></div><div class="card human"><div class="card-label">👤 人間専任</div><div class="card-num">5<span>／ 18 件中</span></div></div></div>
+  <div class="summary"><b>総括</b>貴社の業務18件を棚卸しし、自動化5件・協働8件・人間専任5件に分けました。最優先は提案書・報告書のドラフトと、市場調査・FSの机上調査です。机上調査はAIで速く安く済ませ、価値の源泉を現地の一次情報と解釈へ移します。経営層への提言や投資判断など5件は、引き続き人が担います。</div>
+</section>
+
+<section id="overview" class="overview"><h2><span class="sec">02</span>事業概要</h2>
+  <p class="company">AAIC Holdings Pte. Ltd.</p>
+  <p class="industry">業種　新興国向け戦略コンサルティング・投資（海外進出支援・ファンド運営）</p>
+  <p class="body">新興国に特化したコンサルティング・投資グループ（2008年創業）。シンガポールの AAIC Holdings が、東京・上海・インド・アフリカ各国のグループ会社を統括する。事業は海外進出の戦略策定、M&amp;A・提携支援、アフリカのファンド運営、現地調査網 Global Angle、農園、メディア ANZA。難波様はパートナーとして、インド・東南アジア・アフリカの進出支援を担当。</p>
+  <p class="ref">参照 URL　<a href="https://aa-ic.com/about/leadership/" target="_blank" rel="noopener">https://aa-ic.com/about/leadership/</a></p>
+</section>
+
+<section id="map"><h2><span class="sec">03</span>業務棚卸し 全体マップ</h2>
+  <div class="tbl-wrap"><table><thead><tr><th>業務</th><th>分類</th><th class="num">売上</th><th class="num">難易度</th><th class="num">優先度</th></tr></thead>
+  <tbody><tr><td class="name">多言語会議の議事録・宿題整理<div class="sub">現地パートナー・顧客との英語や現地語の会議を文字起こしし、要約と宿題を配る</div></td><td><span class="badge auto">🤖 自動化推奨</span></td><td class="num">3</td><td class="num">1</td><td class="num strong">5</td></tr><tr><td class="name">資料・現地情報の多言語翻訳<div class="sub">現地の法令・統計・報道や提出資料の日英・現地語翻訳</div></td><td><span class="badge auto">🤖 自動化推奨</span></td><td class="num">3</td><td class="num">1</td><td class="num strong">5</td></tr><tr><td class="name">新興国ニュースの定点収集<div class="sub">担当国・業界のニュースや規制変更を毎朝集めて要約する</div></td><td><span class="badge auto">🤖 自動化推奨</span></td><td class="num">2</td><td class="num">2</td><td class="num strong">2</td></tr><tr><td class="name">セミナー申込・問い合わせ対応<div class="sub">ウェビナー・セミナー・募集プログラムの申込受付、FAQ回答、名簿登録</div></td><td><span class="badge auto">🤖 自動化推奨</span></td><td class="num">2</td><td class="num">2</td><td class="num strong">2</td></tr><tr><td class="name">多拠点の経費・請求の下処理<div class="sub">各国拠点・多通貨の領収書読取、仕訳候補の作成、請求書発行の下準備</div></td><td><span class="badge auto">🤖 自動化推奨</span></td><td class="num">2</td><td class="num">4</td><td class="num strong">0</td></tr><tr><td class="name">提案書・報告書のドラフト<div class="sub">顧客への提案書、調査報告書、定例会議資料の作成</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">5</td><td class="num">1</td><td class="num strong">9</td></tr><tr><td class="name">市場調査・FSの机上調査<div class="sub">進出候補国の市場規模・規制・競合・商流の机上調査と、FS報告書の骨子作成</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">5</td><td class="num">2</td><td class="num strong">8</td></tr><tr><td class="name">レポート・セミナー資料制作<div class="sub">AAICレポート、ウェビナー、ANZA記事、講演資料の制作</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">4</td><td class="num">1</td><td class="num strong">7</td></tr><tr><td class="name">提携・M&amp;A候補の洗い出し<div class="sub">現地パートナー・買収候補・投資先候補のロングリスト作成と企業概要の整理</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">4</td><td class="num">2</td><td class="num strong">6</td></tr><tr><td class="name">現地一次情報のDB化<div class="sub">Global Angle の現地インタビュー・訪問調査の結果を、国・業界で横断検索できる形に整える</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">4</td><td class="num">4</td><td class="num strong">4</td></tr><tr><td class="name">投資先DD・月次モニタリング<div class="sub">ヘルスケアファンド投資先の財務・KPI報告の確認と、異常値の把握</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">4</td><td class="num">4</td><td class="num strong">4</td></tr><tr><td class="name">若手研修の教材・演習づくり<div class="sub">AIに任せる作業と自分で考える作業を分けた、若手コンサル向けの演習と評価の設計</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">3</td><td class="num">2</td><td class="num strong">4</td></tr><tr><td class="name">採用書類の一次確認<div class="sub">応募書類を求める人物像と照合し、評価メモと面接の質問案を作る</div></td><td><span class="badge collab">🤝 協働</span></td><td class="num">2</td><td class="num">1</td><td class="num strong">3</td></tr><tr><td class="name">クライアント経営層への最終提言<div class="sub">顧客の経営層に進出・撤退・提携の結論を示し、受注条件を詰める</div></td><td><span class="badge human">👤 人間専任</span></td><td class="num">5</td><td class="num">—</td><td class="num strong">—</td></tr><tr><td class="name">投資実行・撤退の最終判断<div class="sub">ファンドの投資委員会での投資・追加投資・撤退の決定</div></td><td><span class="badge human">👤 人間専任</span></td><td class="num">5</td><td class="num">—</td><td class="num strong">—</td></tr><tr><td class="name">現地パートナーとの信頼構築<div class="sub">現地企業・政府機関・投資先経営者との関係づくりと交渉</div></td><td><span class="badge human">👤 人間専任</span></td><td class="num">5</td><td class="num">—</td><td class="num strong">—</td></tr><tr><td class="name">一次情報事業の構想と決定<div class="sub">現地の一次情報を軸にした新しい事業モデルの構想、価格、提供形態の決定</div></td><td><span class="badge human">👤 人間専任</span></td><td class="num">5</td><td class="num">—</td><td class="num strong">—</td></tr><tr><td class="name">AI利用ルールの最終決定<div class="sub">顧客の機密をAIに入れてよいかの線引きと、守秘義務・各国規制との整合</div></td><td><span class="badge human">👤 人間専任</span></td><td class="num">4</td><td class="num">—</td><td class="num strong">—</td></tr></tbody></table></div>
+</section>
+
+<section id="automate"><h2><span class="sec">04</span>🤖 自動化推奨業務</h2><p class="band auto">AI / ツールで完全自動化または大半を代替できる業務。クイックウィンの源泉。</p><div class="tbl-wrap"><table class="tbl auto"><thead><tr><th>業務</th><th>AI 活用手法</th><th>分類の理由</th><th class='num'>優先</th></tr></thead><tbody><tr><td class="name">多言語会議の議事録・宿題整理</td><td>Zoom文字起こし＋Claudeで日英の議事録と宿題リストを自動作成</td><td class="muted">会議後の定型処理で判断が少なく、個人利用での実績もある</td><td class="num strong">5</td></tr><tr><td class="name">資料・現地情報の多言語翻訳</td><td>Claude＋用語集で一次翻訳し、契約・提出物だけ人が確認</td><td class="muted">訳語を固定すれば大半を機械化でき、確認は重要文書に絞れる</td><td class="num strong">5</td></tr><tr><td class="name">新興国ニュースの定点収集</td><td>検索API＋Claudeで国別・業界別の要約を毎朝チームに配信</td><td class="muted">収集と要約は定型。個人で使っている仕組みをチームに広げられる</td><td class="num strong">2</td></tr><tr><td class="name">セミナー申込・問い合わせ対応</td><td>フォーム＋チャットボットで受付・FAQ回答・CRM登録を自動化</td><td class="muted">受付とFAQは型が決まっており、例外だけ人に回せばよい</td><td class="num strong">2</td></tr><tr><td class="name">多拠点の経費・請求の下処理</td><td>OCR＋会計SaaS連携で読取・仕訳候補・通貨換算を自動化</td><td class="muted">処理は定型だが、拠点ごとの会計ルールとデータの統一が先に要る</td><td class="num strong">0</td></tr></tbody></table></div></section>
+<section id="collaborate"><h2><span class="sec">05</span>🤝 協働業務</h2><p class="band collab">AI が下書き・分析し、人が判断・仕上げする業務。生産性と品質を両立。</p><div class="tbl-wrap"><table class="tbl collab"><thead><tr><th>業務</th><th>役割分担（AI / 人）</th><th>分類の理由</th><th class='num'>優先</th></tr></thead><tbody><tr><td class="name">提案書・報告書のドラフト</td><td>AI: 過去資料から構成案とスライド下書き／人: 論点と示唆を仕上げる</td><td class="muted">受注と単価に直結。骨組みはAI、刺さる示唆は人が担う</td><td class="num strong">9</td></tr><tr><td class="name">市場調査・FSの机上調査</td><td>AI: Deep Researchで出典付きの机上調査／人: 現地の一次情報で検証</td><td class="muted">机上調査は価値が下がる領域。AIで速く済ませ、人は一次情報に時間を使う</td><td class="num strong">8</td></tr><tr><td class="name">レポート・セミナー資料制作</td><td>AI: 記事下書き・スライド化・動画の文字起こし／人: 監修と独自の見立て</td><td class="muted">リード獲得に直結。量はAI、独自の見立ては人が書く</td><td class="num strong">7</td></tr><tr><td class="name">提携・M&amp;A候補の洗い出し</td><td>AI: 企業DBと公開情報から候補リストと概要／人: 絞り込みと接触</td><td class="muted">候補の網羅はAIが速い。誰に会うかの判断は人</td><td class="num strong">6</td></tr><tr><td class="name">現地一次情報のDB化</td><td>AI: 多言語の調査結果を共通様式に変換し検索可能に／人: 示唆を抽出</td><td class="muted">新しい事業の土台。調査様式とデータの整備が前提のため第2段階</td><td class="num strong">4</td></tr><tr><td class="name">投資先DD・月次モニタリング</td><td>AI: 各社の報告を要約し異常値を抽出／人: 評価と打ち手の判断</td><td class="muted">投資先ごとに報告の形式が違い、データの整備が前提になる</td><td class="num strong">4</td></tr><tr><td class="name">若手研修の教材・演習づくり</td><td>AI: 演習問題と添削の観点を作成／人: パートナーが評価・指導</td><td class="muted">考える力を落とさない訓練が要る。教材づくりはAIが速い</td><td class="num strong">4</td></tr><tr><td class="name">採用書類の一次確認</td><td>AI: 職務経歴書を要件と照合し質問案を作成／人: 合否の判断</td><td class="muted">照合は定型だが、合否は人が決める</td><td class="num strong">3</td></tr></tbody></table></div></section>
+<section id="human"><h2><span class="sec">06</span>👤 人間専任業務</h2><p class="band human">人の判断・信頼・創造性が本質で、AI に渡すべきでない業務。競争力の源泉。</p><div class="tbl-wrap"><table class="tbl human"><thead><tr><th>業務</th><th>人が担う理由</th><th class='num'>売上</th></tr></thead><tbody><tr><td class="name">クライアント経営層への最終提言</td><td>結果責任と信頼が価値の源泉。AIの下書きを使っても結論は人が持つ</td><td class="num">5</td></tr><tr><td class="name">投資実行・撤退の最終判断</td><td>出資者への受託責任があり、判断は人に帰属する</td><td class="num">5</td></tr><tr><td class="name">現地パートナーとの信頼構築</td><td>対面の信頼関係が、一次情報と案件の入口になる</td><td class="num">5</td></tr><tr><td class="name">一次情報事業の構想と決定</td><td>事業の構想は経営判断。AIは材料づくりまでを担う</td><td class="num">5</td></tr><tr><td class="name">AI利用ルールの最終決定</td><td>顧客の守秘と法令の責任は人が負う。ルールの案はAIで作れる</td><td class="num">4</td></tr></tbody></table></div></section>
+
+<section id="matrix"><h2><span class="sec">07</span>優先度マトリクス（売上インパクト × 実装難易度）</h2>
+  <p class="axis-note">縦軸＝売上インパクト（上ほど大きい）　／　横軸＝実装難易度（右ほど難しい）</p>
+  <div class="matrix"><div class="rh">売上<b>5</b></div><div class="cell qw"><div class="bub-wrap"><div class="bub collab" title="提案書・報告書のドラフト">9</div><div class="bub-name">提案書・<wbr>報告書のドラフト</div></div></div><div class="cell qw"><div class="bub-wrap"><div class="bub collab" title="市場調査・FSの机上調査">8</div><div class="bub-name">市場調査・<wbr>FSの机上調査</div></div></div><div class="cell qw"></div><div class="cell qw"></div><div class="cell"></div><div class="rh">売上<b>4</b></div><div class="cell qw"><div class="bub-wrap"><div class="bub collab" title="レポート・セミナー資料制作">7</div><div class="bub-name">レポート・<wbr>セミナー資料制作</div></div></div><div class="cell qw"><div class="bub-wrap"><div class="bub collab" title="提携・M&amp;A候補の洗い出し">6</div><div class="bub-name">提携・<wbr>M&amp;A候補の洗い出し</div></div></div><div class="cell qw"></div><div class="cell"><div class="bub-wrap"><div class="bub collab" title="現地一次情報のDB化">4</div><div class="bub-name">現地一次情報のDB化</div></div><div class="bub-wrap"><div class="bub collab" title="投資先DD・月次モニタリング">4</div><div class="bub-name">投資先DD・<wbr>月次モニタリング</div></div></div><div class="cell"></div><div class="rh">売上<b>3</b></div><div class="cell qw"><div class="bub-wrap"><div class="bub auto" title="多言語会議の議事録・宿題整理">5</div><div class="bub-name">多言語会議の議事録・<wbr>宿題整理</div></div><div class="bub-wrap"><div class="bub auto" title="資料・現地情報の多言語翻訳">5</div><div class="bub-name">資料・<wbr>現地情報の多言語翻訳</div></div></div><div class="cell"><div class="bub-wrap"><div class="bub collab" title="若手研修の教材・演習づくり">4</div><div class="bub-name">若手研修の教材・<wbr>演習づくり</div></div></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="rh">売上<b>2</b></div><div class="cell"><div class="bub-wrap"><div class="bub collab" title="採用書類の一次確認">3</div><div class="bub-name">採用書類の一次確認</div></div></div><div class="cell"><div class="bub-wrap"><div class="bub auto" title="新興国ニュースの定点収集">2</div><div class="bub-name">新興国ニュースの定点収集</div></div><div class="bub-wrap"><div class="bub auto" title="セミナー申込・問い合わせ対応">2</div><div class="bub-name">セミナー申込・<wbr>問い合わせ対応</div></div></div><div class="cell"></div><div class="cell"><div class="bub-wrap"><div class="bub auto" title="多拠点の経費・請求の下処理">0</div><div class="bub-name">多拠点の経費・<wbr>請求の下処理</div></div></div><div class="cell"></div><div class="rh">売上<b>1</b></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="ch corner"></div><div class="ch">難易度<b>1</b></div><div class="ch">難易度<b>2</b></div><div class="ch">難易度<b>3</b></div><div class="ch">難易度<b>4</b></div><div class="ch">難易度<b>5</b></div></div>
+  <div class="legend"><span><i class="auto"></i>自動化推奨</span><span><i class="collab"></i>協働</span>
+  <span><i class="qw"></i>網掛け＝クイックウィン領域（優先度5以上・難易度4以下）</span>
+  <span>バブル内の数字＝優先度スコア（売上×2 − 難易度）</span></div>
+</section>
+
+<section id="roadmap"><h2><span class="sec">08</span>実装ロードマップ（3 フェーズ）</h2>
+  <div class="phases"><div class="phase auto"><div class="ph-head"><div class="ph-no">PHASE 1</div><div class="ph-label">クイックウィン</div></div><p class="ph-desc">高インパクト × 低難易度。早期成果で社内の納得を得る</p><ul><li><span>提案書・報告書のドラフト</span><b>9</b></li><li><span>市場調査・FSの机上調査</span><b>8</b></li><li><span>レポート・セミナー資料制作</span><b>7</b></li><li><span>提携・M&amp;A候補の洗い出し</span><b>6</b></li><li><span>多言語会議の議事録・宿題整理</span><b>5</b></li><li><span>資料・現地情報の多言語翻訳</span><b>5</b></li></ul></div><div class="phase collab"><div class="ph-head"><div class="ph-no">PHASE 2</div><div class="ph-label">本命</div></div><p class="ph-desc">中核業務を AI で変革。難易度中〜高だが効果大</p><ul><li><span>現地一次情報のDB化</span><b>4</b></li><li><span>投資先DD・月次モニタリング</span><b>4</b></li><li><span>若手研修の教材・演習づくり</span><b>4</b></li><li><span>採用書類の一次確認</span><b>3</b></li><li><span>新興国ニュースの定点収集</span><b>2</b></li><li><span>セミナー申込・問い合わせ対応</span><b>2</b></li></ul></div><div class="phase human"><div class="ph-head"><div class="ph-no">PHASE 3</div><div class="ph-label">将来</div></div><p class="ph-desc">投資対効果を見て段階的に導入</p><ul><li><span>多拠点の経費・請求の下処理</span><b>0</b></li></ul></div></div>
+</section>
+
+<section id="actions"><h2><span class="sec">09</span>パートナー　難波 昇平 様 への推奨アクション</h2>
+  <ol class="actions"><li><span class="no">1</span><p>提案書のドラフトと市場調査の机上調査をまずAIに任せ、浮いた時間を現地の一次情報の取得と解釈に回す（調査の価値を机上から現地へ移す）</p></li><li><span class="no">2</span><p>顧客の機密をAIに入れてよい範囲を1枚のルールに決め、全拠点で守る。セキュリティの不安を先に解くことが全社展開の前提になる</p></li><li><span class="no">3</span><p>若手には「AIに任せる作業」と「自分で考える作業」を分けた演習を課し、パートナーが添削する。考える力を落とさずに速さを得る</p></li><li><span class="no">4</span><p>Global Angle の現地調査の結果を共通の様式で蓄積し、国・業界で横断検索できるようにする。一次情報を軸にした新事業の土台になる</p></li><li><span class="no">5</span><p>代表パートナーを含む経営陣自身のAIの使い方（壁打ち・判断材料づくり）を一度そろえ、全社の基礎研修の設計に反映する</p></li></ol>
+</section>
+
+<section id="sources"><h2><span class="sec">10</span>データソースと注意事項</h2>
+  <h3>データソース</h3><ul class="plain"><li><a href="https://aa-ic.com/about/leadership/" target="_blank" rel="noopener">https://aa-ic.com/about/leadership/</a>（経営陣・担当領域）</li><li><a href="https://aa-ic.com/about/company-information/" target="_blank" rel="noopener">https://aa-ic.com/about/company-information/</a>（拠点・事業概要）</li><li><a href="https://aa-ic.com/service/" target="_blank" rel="noopener">https://aa-ic.com/service/</a>（5事業の内容）</li><li>事前アンケートの回答（2026-11-22・課題と相談内容）</li><li>採点は当社の推定（業界一般の業務フローに基づく・社内の工数は未確認）</li><li>集客・営業・提供・CS・管理・人事の6領域を網羅（対象外の領域なし）</li></ul>
+  <h3>注意事項</h3><ul class="plain"><li>本資料は公開情報・事前アンケートの回答・業界一般知識に基づく初期トリアージであり、実際の業務実態とは差異が生じる可能性があります。</li><li>優先度スコアは「売上インパクト × 2 − 実装難易度」で算出し、高売上 × 低難易度のクイックウィンを最上位に配置しています。</li><li>「人間専任」業務は AI に代替させず人が担うべき領域として意図的に残しています。提案全体の信頼性を担保する設計です。</li><li>導入難易度・効果は前提条件により変動します。Phase 1 着手後の実測値で Phase 2 以降を再評価することを推奨します。</li><li>具体的なツール選定・コスト試算は、対象業務のヒアリング後に個別精緻化します。</li></ul>
+</section>
+
+</div></main>
+<footer>© 株式会社コミクス（COMIX Inc.）　｜　業務 AI トリアージ</footer>
+</body>
+</html>
